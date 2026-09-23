@@ -1,7 +1,8 @@
 use myko::myko_item;
 use myko::prelude::{EventPublishing as _, Querying as _, RegistryScoped as _, RequestScoped as _};
 
-use crate::session::SessionId;
+use crate::room::Room;
+use crate::session::{Session, SessionId};
 
 /// Maximum subject length on the wire. Subjects are routing metadata, not
 /// prose — the note carries prose, the payload carries structure.
@@ -90,7 +91,6 @@ pub fn canonical(
     to_room: Option<&str>,
     sent_at: i64,
 ) -> String {
-    use serde::Serialize;
     let kind_str = serde_json::to_string(&kind).unwrap_or_default();
     format!(
         "{kind_str}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n{}",
