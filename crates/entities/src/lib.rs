@@ -18,6 +18,7 @@
 
 mod ack_messages;
 mod broadcast_message;
+mod envelope;
 mod message;
 mod message_read;
 mod nickname;
@@ -32,6 +33,7 @@ mod session_nickname;
 
 pub use ack_messages::*;
 pub use broadcast_message::*;
+pub use envelope::*;
 pub use message::*;
 pub use message_read::*;
 pub use nickname::*;
